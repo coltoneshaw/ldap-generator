@@ -1,0 +1,32 @@
+# LDAP User & Group Generator Configuration
+
+# Group Distribution Settings
+# Defines what percentage of groups contain what percentage of users
+# Similar to mattermost-load-test-ng RatesDistribution format
+
+group_distribution:
+  # Tier 1: 5% of groups contain 100% of users (large groups)
+  - percentage: 0.05
+    user_percent: 100
+
+  # Tier 2: 10% of groups contain 50% of users (medium-large)
+  - percentage: 0.10
+    user_percent: 50
+
+  # Tier 3: 15% of groups contain 20% of users (medium)
+  - percentage: 0.15
+    user_percent: 20
+
+  # Tier 4: 40% of groups contain 10% of users (small-medium)
+  - percentage: 0.40
+    user_percent: 10
+
+  # Tier 5: 30% of groups contain 5% of users (small)
+  - percentage: 0.30
+    user_percent: 5
+
+# Notes:
+# - "percentage" is the percentage of total groups (as decimal: 0.05 = 5%)
+# - "user_percent" is the percentage of total users in those groups (as integer: 100 = 100%)
+# - Percentages should add up to 1.0 (100%)
+# - This format mirrors load-test-ng's RatesDistribution for consistency
